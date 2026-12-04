@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ew-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ew-grad)" />
+  <path
+    d="M16 23.5C16 21.567 17.567 20 19.5 20H44.5C46.433 20 48 21.567 48 23.5V40.5C48 42.433 46.433 44 44.5 44H19.5C17.567 44 16 42.433 16 40.5V23.5Z"
+    stroke="white"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18 22.5L32 33.5L46 22.5"
+    stroke="white"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
