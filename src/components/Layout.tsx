@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Mail, Menu, X, ExternalLink, ShieldCheck } from 'lucide-react';
-import { siteConfig } from '../config/site';
+import { Mail, Menu, X, ExternalLink } from 'lucide-react';
+import { APP_URL, GOOGLE_USER_DATA_POLICY_URL, siteConfig } from '../config/site';
 
 interface LayoutProps {
   children: ReactNode;
@@ -24,16 +24,17 @@ export function Layout({ children }: LayoutProps) {
           </Link>
 
           <nav className="nav-links" aria-label="Primary Navigation">
-            <a href="/#features">Features</a>
-            <a href="/#how-it-works">How It Works</a>
-            <a href="/#google-integration">Google OAuth</a>
+            <Link to="/#features">Features</Link>
+            <Link to="/#google-integration">Google OAuth</Link>
+            <NavLink to="/security">Security</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
             <NavLink to="/privacy">Privacy Policy</NavLink>
-            <NavLink to="/terms">Terms of Service</NavLink>
+            <NavLink to="/terms">Terms</NavLink>
           </nav>
 
           <div className="header-actions">
             <a
-              href={siteConfig.appUrl}
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
@@ -54,15 +55,18 @@ export function Layout({ children }: LayoutProps) {
         </div>
 
         <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
-          <a href="/#features" onClick={closeMenu}>
+          <Link to="/#features" onClick={closeMenu}>
             Features
-          </a>
-          <a href="/#how-it-works" onClick={closeMenu}>
-            How It Works
-          </a>
-          <a href="/#google-integration" onClick={closeMenu}>
+          </Link>
+          <Link to="/#google-integration" onClick={closeMenu}>
             Google OAuth
-          </a>
+          </Link>
+          <Link to="/security" onClick={closeMenu}>
+            Security
+          </Link>
+          <Link to="/contact" onClick={closeMenu}>
+            Contact
+          </Link>
           <Link to="/privacy" onClick={closeMenu}>
             Privacy Policy
           </Link>
@@ -70,7 +74,7 @@ export function Layout({ children }: LayoutProps) {
             Terms of Service
           </Link>
           <a
-            href={siteConfig.appUrl}
+            href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary"
@@ -94,8 +98,9 @@ export function Layout({ children }: LayoutProps) {
                 <span>{siteConfig.appName}</span>
               </Link>
               <p className="footer-desc">
-                {siteConfig.tagline}. Built for teams and clients to warm up Gmail inboxes,
-                schedule multi-day campaigns, and monitor deliverability with minimal OAuth access.
+                {siteConfig.tagline}. Private workspace platform for our organization and authorized
+                client teams to warm up Gmail inboxes and schedule consented outreach within daily
+                provider limits.
               </p>
             </div>
 
@@ -103,16 +108,19 @@ export function Layout({ children }: LayoutProps) {
               <h4>Platform</h4>
               <ul className="footer-links">
                 <li>
-                  <a href="/#features">Features</a>
+                  <Link to="/#features">Features</Link>
                 </li>
                 <li>
-                  <a href="/#how-it-works">How It Works</a>
+                  <Link to="/#how-it-works">How It Works</Link>
                 </li>
                 <li>
-                  <a href="/#google-integration">Gmail OAuth &amp; Security</a>
+                  <Link to="/#google-integration">Gmail OAuth &amp; Scopes</Link>
                 </li>
                 <li>
-                  <a href={siteConfig.appUrl} target="_blank" rel="noopener noreferrer">
+                  <Link to="/security">Security</Link>
+                </li>
+                <li>
+                  <a href={APP_URL} target="_blank" rel="noopener noreferrer">
                     Open Dashboard
                   </a>
                 </li>
@@ -129,7 +137,10 @@ export function Layout({ children }: LayoutProps) {
                   <Link to="/terms">Terms of Service</Link>
                 </li>
                 <li>
-                  <Link to="/privacy#revoke-access">Revoke Gmail Access</Link>
+                  <Link to="/data-deletion">Data Deletion</Link>
+                </li>
+                <li>
+                  <Link to="/contact">Contact &amp; Abuse</Link>
                 </li>
                 <li>
                   <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
@@ -140,11 +151,20 @@ export function Layout({ children }: LayoutProps) {
 
           <div className="footer-bottom">
             <span>
-              &copy; {new Date().getFullYear()} {siteConfig.appName} ({siteConfig.domain}). All rights
-              reserved.
+              &copy; {new Date().getFullYear()} {siteConfig.appName} ({siteConfig.domain}). Private
+              organization &amp; client platform.
             </span>
-            <span className="trust-item">
-              <ShieldCheck size={16} /> Google API Limited Use Compliant
+            <span>
+              Use of Google APIs adheres to the{' '}
+              <a
+                href={GOOGLE_USER_DATA_POLICY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'underline' }}
+              >
+                Google API Services User Data Policy
+              </a>
+              .
             </span>
           </div>
         </div>

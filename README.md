@@ -1,20 +1,26 @@
 # EvaWarm Public Website (`evawarm.online`)
 
-Public marketing, Google OAuth transparency, Privacy Policy (`/privacy`), and Terms of Service (`/terms`) website built with React + Vite + TypeScript for Google OAuth App Verification.
+Public website for **EvaWarm** built with React + Vite + TypeScript and prerendered via Vite SSR so every route returns complete static HTML without requiring client-side JavaScript.
 
 ## Pages Included
 
-- `/` — Public Homepage (product overview, interactive warm-up calculator, 4-step workflow, Google OAuth scope transparency)
-- `/privacy` — Privacy Policy with Google API Services User Data Policy & Limited Use compliance, token storage details, and access revocation instructions
-- `/terms` — Terms of Service with acceptable use, anti-spam policy, and OAuth authorization terms
+- `/` — Public Homepage (product overview, Sending Limit Guard preview, 4-step workflow, Google OAuth transparency)
+- `/privacy` — Privacy Policy (Google API Services User Data Policy & Limited Use, retention schedule, DPDP Grievance Officer, controller/processor roles, cookies)
+- `/terms` — Terms of Service (private organization/client access, strict opt-in acceptable use, unsubscribe & abuse desk enforcement, Chennai governing law)
+- `/security` — Security & Data Protection overview
+- `/data-deletion` — Step-by-step OAuth revocation and workspace/data deletion instructions
+- `/contact` — Registered entity, Chennai address, support, privacy/grievance, and abuse contacts
 
 ## Quick Configuration
 
-Edit `src/config/site.ts` to customize:
+Edit `src/config/site.ts` to fill in the remaining organization-specific values before publishing:
 
-- `appUrl` — URL of your hosted EvaWarm SaaS dashboard (currently `https://bulk-email-saas.onrender.com`)
-- `supportEmail` — Contact email shown in Privacy Policy, Terms of Service, and footer (`support@evawarm.online`)
-- `lastUpdated` — Effective date displayed on legal pages
+- `APP_URL` — Hosted workspace URL (`https://app.evawarm.online`)
+- `operatorName` — Registered legal entity name (`[LEGAL ENTITY NAME]`)
+- `grievanceOfficerName` — Designated DPDP Grievance Officer (`[GRIEVANCE OFFICER NAME]`)
+- `streetAddress` — Registered Chennai street address (`[STREET ADDRESS]`)
+- `hostingProvider` — Hosting and managed PostgreSQL provider (`[HOSTING PROVIDER]`)
+- `errorMonitoringProvider` — Application error monitoring provider (`[ERROR MONITORING PROVIDER]`)
 
 ## Local Development
 
@@ -23,21 +29,25 @@ npm install
 npm run dev
 ```
 
-## Production Build
+## Production Build (SSR Prerendered)
 
 ```bash
 npm run build
 ```
 
-The build outputs to `dist/` and automatically creates static `dist/privacy/index.html`, `dist/terms/index.html`, and `dist/404.html` fallbacks (plus `public/_redirects` and `vercel.json`) so `/privacy` and `/terms` always return HTTP `200` on any static host.
+The build compiles the client bundle, builds the SSR entry (`src/entry-server.tsx`), and runs `scripts/prerender.mjs` to output full prerendered HTML (with per-page `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph/Twitter tags, and `Organization` JSON-LD) into `dist/` for `/`, `/privacy`, `/terms`, `/contact`, `/security`, `/data-deletion`, and `404.html`.
 
 ## Google OAuth Verification Checklist (`evawarm.online`)
 
-1. Deploy `dist/` (or connect the repo) to Cloudflare Pages, Vercel, Netlify, or Render Static Site with custom domain `evawarm.online`.
-2. In **Google Cloud Console → APIs & Services → OAuth consent screen**:
+1. Attach custom domain `app.evawarm.online` to the Render SaaS service and update the OAuth redirect URI to `https://app.evawarm.online/api/auth/callback/google` (matching your backend route).
+2. Deploy `dist/` to `evawarm.online` (`npm run build`, publish directory `dist`) and confirm `/`, `/privacy`, `/terms`, `/contact`, `/security`, and `/data-deletion` return HTTP `200` with full HTML in `view-source:`.
+3. Verify `evawarm.online` in Google Search Console via DNS TXT record using an owner/editor account on the Google Cloud project.
+4. In **Google Cloud Console → APIs & Services → OAuth consent screen**:
+   - **App name:** `EvaWarm`
+   - **User support email:** `support@evawarm.online`
    - **App home page:** `https://evawarm.online`
    - **App privacy policy link:** `https://evawarm.online/privacy`
    - **App terms of service link:** `https://evawarm.online/terms`
-   - **Authorized domains:** `evawarm.online` (and `onrender.com` if callback remains on Render)
-3. Verify `evawarm.online` ownership in Google Search Console / Cloud Console (DNS TXT record).
-4. Submit for verification with justification for `gmail.send` and `userinfo.email` plus a short screen recording of connecting an inbox and scheduling a test email.
+   - **Authorized domains:** `evawarm.online` **only** (never add `onrender.com` — you cannot verify ownership of `onrender.com`)
+   - **Scopes:** `https://www.googleapis.com/auth/gmail.send` and `https://www.googleapis.com/auth/userinfo.email` only
+   - **Publishing status:** `In production`

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Activity,
   CalendarClock,
@@ -12,51 +12,50 @@ import {
   MailCheck,
   ShieldCheck,
   Sparkles,
-  Users,
 } from 'lucide-react';
-import { siteConfig } from '../config/site';
+import { APP_URL, GOOGLE_USER_DATA_POLICY_URL, ROUTE_META, siteConfig } from '../config/site';
 
 const FEATURES = [
   {
     icon: MailCheck,
-    title: 'Multi-Inbox Gmail OAuth',
+    title: 'Authorized Gmail OAuth',
     description:
-      'Connect team and client Gmail inboxes securely via Google OAuth 2.0, verify token health in bulk, and customize per-inbox HTML signatures.',
+      'Team members and authorized clients connect their Gmail inboxes via Google OAuth 2.0 using send-only permissions, customize HTML signatures, and disconnect anytime.',
     tone: '',
   },
   {
     icon: FolderKanban,
     title: 'Client & Sender Groups',
     description:
-      'Organize campaigns cleanly by client and sender group so each workspace sends only from its authorized Gmail accounts.',
+      'Organize warm-up and outreach workspaces cleanly by client and sender group so each campaign sends only from its authorized Gmail accounts.',
     tone: 'indigo',
   },
   {
     icon: CalendarClock,
     title: 'Multi-Day Slot Scheduler',
     description:
-      'Configure date ranges, start times, daily per-inbox limits, and minute-by-minute intervals with a full-screen preview before scheduling.',
+      'Schedule gradual inbox warm-up and outreach campaigns across date ranges with start times, daily per-inbox caps, and minute-by-minute send intervals.',
     tone: '',
   },
   {
     icon: FileText,
-    title: 'HTML Content Library',
+    title: 'HTML Content Library & Opt-In Lists',
     description:
-      'Create reusable message templates with live HTML preview and dynamic {{name}} and {{email}} personalization variables.',
+      'Manage CSV-imported opt-in contact lists with explicit consent confirmation, reusable HTML templates ({{name}}, {{email}}), and unsubscribe links.',
     tone: 'emerald',
   },
   {
     icon: Clock,
-    title: 'Automated Queue & Dispatch',
+    title: 'Automated Queue & Abuse Safeguards',
     description:
-      'A reliable 1-minute scheduler dispatches due emails automatically with pause, resume, cancel, and one-click retry controls.',
+      'A 1-minute scheduler dispatches due emails automatically with pause, resume, cancel, retry controls, and automatic pause on high bounce or spam rates.',
     tone: 'indigo',
   },
   {
     icon: Activity,
     title: 'Open Tracking & Activity Logs',
     description:
-      'Monitor delivery rates, real-time 1x1 pixel open counts, scheduler health status, and detailed system audit logs.',
+      'Monitor delivery outcomes, 1x1 pixel open counts, scheduler health checks, and timestamped system audit logs from one dashboard.',
     tone: 'emerald',
   },
 ] as const;
@@ -66,39 +65,54 @@ const WORKFLOW_STEPS = [
     step: '1',
     title: 'Connect Authorized Inboxes',
     description:
-      'Sign in with Google OAuth to grant send-only permission (gmail.send) for your team or client sender addresses.',
+      'Authorize each team or client Gmail address via Google OAuth (gmail.send + userinfo.email) with zero inbox reading.',
   },
   {
     step: '2',
-    title: 'Upload Lists & Templates',
+    title: 'Confirm Opt-In Lists & Content',
     description:
-      'Import recipient CSV lists, manage active contacts, and prepare HTML email templates with {{name}} variables.',
+      'Upload CSV recipient lists with opt-in attestation, include a working unsubscribe link, and prepare HTML templates.',
   },
   {
     step: '3',
-    title: 'Schedule Gradual Slots',
+    title: 'Pace Schedules Within Limits',
     description:
-      'Set daily volume, start times, and send intervals across multiple days to warm up inboxes naturally.',
+      'Set daily volume, start times, and send intervals across multiple days to warm up inboxes gradually inside Gmail limits.',
   },
   {
     step: '4',
-    title: 'Track Delivery & Opens',
+    title: 'Monitor Delivery & Safeguards',
     description:
-      'Watch scheduled jobs dispatch automatically and review live delivery, open rates, and queue health.',
+      'Track sends, opens, and queue health in real time while bounce/spam thresholds and abuse reporting protect sender reputation.',
   },
 ] as const;
 
 export function HomePage() {
-  const [inboxes, setInboxes] = useState(5);
-  const [recipientsPerDay, setRecipientsPerDay] = useState(25);
-  const [days, setDays] = useState(6);
+  const { hash } = useLocation();
+  const [accountType, setAccountType] = useState<'personal' | 'workspace'>('workspace');
+  const [dailyPerInbox, setDailyPerInbox] = useState(40);
+  const [intervalMinutes, setIntervalMinutes] = useState(6);
 
   useEffect(() => {
-    document.title = `${siteConfig.appName} — ${siteConfig.tagline}`;
+    document.title = ROUTE_META['/'].title;
   }, []);
 
-  const emailsPerDay = inboxes * recipientsPerDay;
-  const totalScheduled = emailsPerDay * days;
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
+
+  const gmailDailyCeiling = accountType === 'personal' ? 500 : 2000;
+  const headroom = Math.max(0, gmailDailyCeiling - dailyPerInbox);
+  const utilizationPct = Math.min(100, Math.round((dailyPerInbox / gmailDailyCeiling) * 100));
+  const estWindowMinutes = Math.max(0, (dailyPerInbox - 1) * intervalMinutes);
+  const estWindowHours = (estWindowMinutes / 60).toFixed(1);
 
   return (
     <>
@@ -106,18 +120,18 @@ export function HomePage() {
         <div className="container hero-grid">
           <div>
             <span className="pill">
-              <Sparkles size={14} /> Built for Teams &amp; Client Outreach
+              <Sparkles size={14} /> Organization &amp; Client Access Platform
             </span>
-            <h1>Warm Up Gmail Inboxes &amp; Schedule Outreach Safely</h1>
+            <h1>Gmail Warm-Up &amp; Consented Outreach, Paced Safely</h1>
             <p className="hero-subtitle">
-              {siteConfig.appName} helps agencies, teams, and clients connect authorized Gmail
-              accounts, pace multi-day warm-up schedules, and monitor campaign delivery from one
-              centralized workspace.
+              {siteConfig.appName} is a private workspace platform built for our organization and
+              client teams to warm up authorized Gmail inboxes, schedule opted-in outreach
+              campaigns, and stay safely within Gmail&apos;s daily sending limits.
             </p>
 
             <div className="hero-cta">
               <a
-                href={siteConfig.appUrl}
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary btn-lg"
@@ -131,92 +145,105 @@ export function HomePage() {
 
             <div className="trust-row">
               <span className="trust-item">
-                <CheckCircle2 size={16} /> Send-only Gmail OAuth (`gmail.send`)
+                <CheckCircle2 size={16} /> Send-only Gmail OAuth (<code>gmail.send</code>)
+              </span>
+              <span className="trust-item">
+                <CheckCircle2 size={16} /> Opt-in &amp; unsubscribe enforced
               </span>
               <span className="trust-item">
                 <CheckCircle2 size={16} /> Never reads inbox messages
               </span>
-              <span className="trust-item">
-                <CheckCircle2 size={16} /> One-click access revocation
-              </span>
             </div>
           </div>
 
-          <div className="preview-card" aria-label="Interactive Warm-Up Schedule Calculator">
+          <div className="preview-card" aria-label="Sending Limit Guard Preview">
             <div className="preview-header">
               <div>
-                <div className="preview-title">Warm-Up Schedule Estimator</div>
+                <div className="preview-title">Sending Limit Guard</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
-                  Interactive preview of {siteConfig.appName} slot pacing
+                  Keep each inbox well below Gmail&apos;s published daily limits
                 </div>
               </div>
               <span className="status-badge">
-                <CheckCircle2 size={13} /> 1-Min Scheduler
+                <CheckCircle2 size={13} /> {utilizationPct}% of Ceiling
               </span>
             </div>
 
             <div className="calc-controls">
-              <label className="calc-row">
+              <div className="calc-row">
                 <span className="calc-label">
-                  <span>Connected Sender Inboxes</span>
-                  <strong>{inboxes} inboxes</strong>
+                  <span>Connected Inbox Type</span>
+                  <strong>{accountType === 'personal' ? 'Gmail (500/day max)' : 'Workspace (2,000/day max)'}</strong>
                 </span>
-                <input
-                  className="calc-range"
-                  type="range"
-                  min={1}
-                  max={20}
-                  value={inboxes}
-                  onChange={(e) => setInboxes(Number(e.target.value))}
-                />
-              </label>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className={`btn ${accountType === 'personal' ? 'btn-primary' : 'btn-secondary'}`}
+                    style={{ flex: 1, padding: '8px 12px', fontSize: '0.84rem' }}
+                    onClick={() => {
+                      setAccountType('personal');
+                      if (dailyPerInbox > 250) setDailyPerInbox(250);
+                    }}
+                  >
+                    Personal Gmail
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn ${accountType === 'workspace' ? 'btn-primary' : 'btn-secondary'}`}
+                    style={{ flex: 1, padding: '8px 12px', fontSize: '0.84rem' }}
+                    onClick={() => setAccountType('workspace')}
+                  >
+                    Google Workspace
+                  </button>
+                </div>
+              </div>
 
               <label className="calc-row">
                 <span className="calc-label">
-                  <span>Emails per Inbox / Day</span>
-                  <strong>{recipientsPerDay} emails</strong>
+                  <span>Scheduled Emails / Inbox / Day</span>
+                  <strong>{dailyPerInbox} emails</strong>
                 </span>
                 <input
                   className="calc-range"
                   type="range"
                   min={5}
-                  max={100}
+                  max={accountType === 'personal' ? 250 : 500}
                   step={5}
-                  value={recipientsPerDay}
-                  onChange={(e) => setRecipientsPerDay(Number(e.target.value))}
+                  value={dailyPerInbox}
+                  onChange={(e) => setDailyPerInbox(Number(e.target.value))}
                 />
               </label>
 
               <label className="calc-row">
                 <span className="calc-label">
-                  <span>Campaign Duration (Slots)</span>
-                  <strong>{days} days</strong>
+                  <span>Interval Between Sends</span>
+                  <strong>{intervalMinutes} min</strong>
                 </span>
                 <input
                   className="calc-range"
                   type="range"
-                  min={1}
-                  max={14}
-                  value={days}
-                  onChange={(e) => setDays(Number(e.target.value))}
+                  min={2}
+                  max={20}
+                  value={intervalMinutes}
+                  onChange={(e) => setIntervalMinutes(Number(e.target.value))}
                 />
               </label>
             </div>
 
             <div className="calc-summary">
               <div>
-                <div className="calc-stat-label">Daily Volume</div>
-                <div className="calc-stat-value">{emailsPerDay.toLocaleString()}/day</div>
+                <div className="calc-stat-label">Daily Headroom Left</div>
+                <div className="calc-stat-value">{headroom.toLocaleString()}</div>
               </div>
               <div>
-                <div className="calc-stat-label">Total Queued Jobs</div>
-                <div className="calc-stat-value">{totalScheduled.toLocaleString()}</div>
+                <div className="calc-stat-label">Paced Send Window</div>
+                <div className="calc-stat-value">{estWindowHours} hrs</div>
               </div>
             </div>
 
             <p className="calc-note">
-              <Users size={14} /> Formula: Inboxes &times; Emails/Day &times; Days = Total Scheduled
-              Jobs
+              <ShieldCheck size={14} /> Every outbound campaign requires opt-in attestation and an
+              unsubscribe link.
             </p>
           </div>
         </div>
@@ -226,10 +253,10 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <div className="section-eyebrow">Platform Capabilities</div>
-            <h2>Everything Needed to Pace &amp; Monitor Gmail Outreach</h2>
+            <h2>Built for Controlled Warm-Up &amp; Consented Campaign Delivery</h2>
             <p>
-              Designed for teams managing multiple client domains—combining clean sender
-              organization, predictable pacing, and transparent delivery analytics.
+              Operated exclusively for our organization and onboarded clients—combining structured
+              sender management, gradual pacing, and strict anti-abuse enforcement.
             </p>
           </div>
 
@@ -254,10 +281,10 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <div className="section-eyebrow">Workflow</div>
-            <h2>From Connecting Gmail to Live Delivery in Four Steps</h2>
+            <h2>From Connecting Gmail to Monitored Delivery in Four Steps</h2>
             <p>
-              Every email is explicitly scheduled by an authorized workspace user before EvaWarm
-              requests Gmail API delivery.
+              Every message is explicitly scheduled by an authorized workspace user after confirming
+              recipient consent before {siteConfig.appName} calls the Gmail API.
             </p>
           </div>
 
@@ -347,19 +374,21 @@ export function HomePage() {
             </div>
 
             <div className="limited-use-callout">
-              <strong>Google API Services User Data Policy Compliance:</strong> {siteConfig.appName}
-              &apos;s use and transfer to any other app of information received from Google APIs
-              adheres to the{' '}
+              <strong>Google API Services User Data Policy:</strong> {siteConfig.appName}&apos;s
+              use and transfer to any other app of information received from Google APIs adheres to
+              the{' '}
               <a
-                href="https://developers.google.com/terms/api-data-policy"
+                href={GOOGLE_USER_DATA_POLICY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Google API Services User Data Policy
               </a>
-              , including the Limited Use requirements. Review our full{' '}
-              <Link to="/privacy">Privacy Policy</Link> and{' '}
-              <Link to="/terms">Terms of Service</Link>.
+              , including the Limited Use requirements. Review our{' '}
+              <Link to="/privacy">Privacy Policy</Link>,{' '}
+              <Link to="/terms">Terms of Service</Link>,{' '}
+              <Link to="/security">Security Overview</Link>, and{' '}
+              <Link to="/data-deletion">Data Deletion Guide</Link>.
             </div>
           </div>
         </div>
