@@ -15,8 +15,7 @@ export function ContactPage() {
         <div className="container">
           <h1>Contact &amp; Support</h1>
           <p className="legal-meta">
-            Operated by {siteConfig.operatorName} (trading as {siteConfig.appName}) &middot;{' '}
-            {siteConfig.cityCountry}
+            Operated by {siteConfig.operatorName} &middot; {siteConfig.cityCountry}
           </p>
         </div>
       </section>

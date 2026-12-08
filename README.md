@@ -1,6 +1,6 @@
-# EvaWarm Public Website (`evawarm.online`)
+# Evawarm Public Website (`evawarm.online`)
 
-Public website for **EvaWarm** built with React + Vite + TypeScript and prerendered via Vite SSR so every route returns complete static HTML without requiring client-side JavaScript.
+Public website for **Evawarm** built with React + Vite + TypeScript and prerendered via Vite SSR so every route returns complete static HTML without requiring client-side JavaScript.
 
 ## Pages Included
 
@@ -43,7 +43,7 @@ The build compiles the client bundle, builds the SSR entry (`src/entry-server.ts
 2. Deploy `dist/` to `evawarm.online` (`npm run build`, publish directory `dist`) and confirm `/`, `/privacy`, `/terms`, `/contact`, `/security`, and `/data-deletion` return HTTP `200` with full HTML in `view-source:`.
 3. Verify `evawarm.online` in Google Search Console via DNS TXT record using an owner/editor account on the Google Cloud project.
 4. In **Google Cloud Console → APIs & Services → OAuth consent screen**:
-   - **App name:** `EvaWarm`
+   - **App name:** `Evawarm`
    - **User support email:** `support@evawarm.online`
    - **App home page:** `https://evawarm.online`
    - **App privacy policy link:** `https://evawarm.online/privacy`

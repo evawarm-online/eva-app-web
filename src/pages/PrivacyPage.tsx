@@ -14,8 +14,8 @@ export function PrivacyPage() {
         <div className="container">
           <h1>Privacy Policy</h1>
           <p className="legal-meta">
-            Effective Date: {siteConfig.lastUpdated} &middot; Operated by {siteConfig.operatorName}{' '}
-            (trading as {siteConfig.appName}), {siteConfig.streetAddress}, {siteConfig.cityCountry}{' '}
+            Effective Date: {siteConfig.lastUpdated} &middot; Operated by {siteConfig.operatorName},{' '}
+            {siteConfig.streetAddress}, {siteConfig.cityCountry}{' '}
             &middot; Website: <a href={siteConfig.siteUrl}>{siteConfig.siteUrl}</a> &middot;
             Contact: <a href={`mailto:${siteConfig.privacyEmail}`}>{siteConfig.privacyEmail}</a>
           </p>
