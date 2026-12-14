@@ -27,14 +27,14 @@ const FEATURES = [
     icon: FolderKanban,
     title: 'Client & Sender Groups',
     description:
-      'Organize warm-up and outreach workspaces cleanly by client and sender group so each campaign sends only from its authorized Gmail accounts.',
+      'Organize campaign workspaces cleanly by client and sender group so each campaign sends only from its authorized Gmail accounts.',
     tone: 'indigo',
   },
   {
     icon: CalendarClock,
     title: 'Multi-Day Slot Scheduler',
     description:
-      'Schedule gradual inbox warm-up and outreach campaigns across date ranges with start times, daily per-inbox caps, and minute-by-minute send intervals.',
+      'Schedule campaigns gradually across date ranges with start times, daily per-inbox caps, and minute-by-minute send intervals.',
     tone: '',
   },
   {
@@ -77,7 +77,7 @@ const WORKFLOW_STEPS = [
     step: '3',
     title: 'Pace Schedules Within Limits',
     description:
-      'Set daily volume, start times, and send intervals across multiple days to warm up inboxes gradually inside Gmail limits.',
+      'Set daily volume, start times, and send intervals across multiple days so every inbox stays comfortably inside Gmail daily sending limits.',
   },
   {
     step: '4',
@@ -122,11 +122,11 @@ export function HomePage() {
             <span className="pill">
               <Sparkles size={14} /> Organization &amp; Client Access Platform
             </span>
-            <h1>Gmail Warm-Up &amp; Consented Outreach, Paced Safely</h1>
+            <h1>Schedule Opted-In Gmail Outreach, Paced Safely</h1>
             <p className="hero-subtitle">
               {siteConfig.appName} is a private workspace platform built for our organization and
-              client teams to warm up authorized Gmail inboxes, schedule opted-in outreach
-              campaigns, and stay safely within Gmail&apos;s daily sending limits.
+              client teams to schedule and pace opted-in outreach campaigns from their own
+              authorized Gmail inboxes, staying safely within Gmail&apos;s daily sending limits.
             </p>
 
             <div className="hero-cta">
@@ -253,7 +253,7 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <div className="section-eyebrow">Platform Capabilities</div>
-            <h2>Built for Controlled Warm-Up &amp; Consented Campaign Delivery</h2>
+            <h2>Built for Controlled, Consented Campaign Delivery</h2>
             <p>
               Operated exclusively for our organization and onboarded clients—combining structured
               sender management, gradual pacing, and strict anti-abuse enforcement.

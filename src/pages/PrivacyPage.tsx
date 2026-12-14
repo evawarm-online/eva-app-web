@@ -79,7 +79,7 @@ export function PrivacyPage() {
               &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operated by {siteConfig.operatorName} and
               accessible at <strong>{siteConfig.siteUrl}</strong>, collects, uses, stores, and
               protects information when our organization and authorized client teams connect Gmail
-              accounts and run scheduled warm-up or consented outreach campaigns.
+              accounts and run scheduled, consented outreach campaigns.
             </p>
             <p>
               For workspace account records and Google OAuth connection credentials,{' '}
@@ -93,8 +93,8 @@ export function PrivacyPage() {
           <section id="data-collected" className="legal-section">
             <h2>2. Information We Collect</h2>
             <p>
-              We collect only the information required to operate the scheduling, warm-up, and
-              sending platform:
+              We collect only the information required to operate the scheduling and sending
+              platform:
             </p>
             <ul>
               <li>
@@ -135,7 +135,7 @@ export function PrivacyPage() {
             <p>We use collected information strictly to operate and safeguard {siteConfig.appName}:</p>
             <ul>
               <li>Authenticate authorized workspace users and connected Gmail sender inboxes.</li>
-              <li>Send scheduled warm-up and opted-in campaign emails at configured times.</li>
+              <li>Send scheduled, opted-in campaign emails at configured times.</li>
               <li>Enforce unsubscribe opt-outs, workspace suppression lists, and bounce/spam pauses.</li>
               <li>Display delivery status, open-rate statistics, and campaign audit logs.</li>
               <li>Detect token expiration, prevent duplicate sends, and troubleshoot delivery errors.</li>

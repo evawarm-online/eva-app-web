@@ -82,8 +82,8 @@ export function TermsPage() {
           <section id="service" className="legal-section">
             <h2>2. Description of Service</h2>
             <p>
-              {siteConfig.appName} provides inbox warm-up scheduling, multi-day consented outreach
-              pacing, HTML template management, opt-out suppression, and delivery/open-rate
+              {siteConfig.appName} provides multi-day consented outreach scheduling and pacing,
+              HTML template management, opt-out suppression, and delivery/open-rate
               monitoring for authorized organization and client Gmail accounts.
             </p>
           </section>
@@ -124,7 +124,7 @@ export function TermsPage() {
                 recipient who has asked not to be contacted.
               </li>
               <li>
-                Warm or send from a domain used for phishing, impersonation, malware distribution,
+                Send from a domain or inbox used for phishing, impersonation, malware distribution,
                 deceptive headers, or any fraudulent or deceptive purpose.
               </li>
               <li>

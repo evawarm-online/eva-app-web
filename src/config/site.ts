@@ -5,7 +5,7 @@ export const GOOGLE_USER_DATA_POLICY_URL =
 
 export const siteConfig = {
   appName: 'Evawarm',
-  tagline: 'Gmail Warm-Up & Consented Outreach Scheduler',
+  tagline: 'Scheduled Gmail Sending for Opted-In Contacts',
   domain: 'evawarm.online',
   siteUrl: 'https://evawarm.online',
   appUrl: APP_URL,
@@ -23,7 +23,7 @@ export const siteConfig = {
       scope: 'https://www.googleapis.com/auth/gmail.send',
       title: 'Send Email Only (gmail.send)',
       description:
-        'Used exclusively to transmit scheduled warm-up and opted-in campaign emails that an authorized workspace user explicitly configures and schedules in Evawarm.',
+        'Used exclusively to transmit opted-in campaign emails that an authorized workspace user explicitly composes and schedules in Evawarm. No read, modify, or mailbox access is requested or used.',
     },
     {
       scope: 'https://www.googleapis.com/auth/userinfo.email',
@@ -43,7 +43,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: `${siteConfig.appName} — ${siteConfig.tagline}`,
     description:
-      'Evawarm helps our organization and client teams warm up Gmail inboxes, schedule opted-in outreach campaigns, and monitor delivery and open metrics via send-only Google OAuth.',
+      'Evawarm helps our organization and client teams schedule and pace opted-in outreach campaigns from their own Gmail accounts, staying inside Gmail daily sending limits, via send-only Google OAuth.',
   },
   '/privacy': {
     title: `Privacy Policy — ${siteConfig.appName}`,
