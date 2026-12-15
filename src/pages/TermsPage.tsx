@@ -115,9 +115,9 @@ export function TermsPage() {
             </p>
             <ul>
               <li>
-                Send unsolicited bulk email, or engage in any sending that would breach the CAN-SPAM
-                Act, GDPR and ePrivacy rules, CASL, India&apos;s Digital Personal Data Protection
-                (DPDP) Act, or any other applicable law.
+                Send emails without recipient consent, or engage in any sending that would breach the
+                CAN-SPAM Act, GDPR and ePrivacy rules, CASL, India&apos;s Digital Personal Data
+                Protection (DPDP) Act, or any other applicable law.
               </li>
               <li>
                 Send emails to addresses obtained by scraping, purchase, or exchange, or to any
