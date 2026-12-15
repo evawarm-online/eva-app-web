@@ -208,10 +208,8 @@ export function TermsPage() {
             <p>
               These Terms are governed by the laws of India, and the courts located in Chennai,
               Tamil Nadu, India shall have exclusive jurisdiction over any dispute arising out of
-              them. For support contact{' '}
-              <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>, and to
-              report abuse contact{' '}
-              <a href={`mailto:${siteConfig.abuseEmail}`}>{siteConfig.abuseEmail}</a>.
+              them. For support or to report abuse, contact{' '}
+              <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.
             </p>
           </section>
         </article>

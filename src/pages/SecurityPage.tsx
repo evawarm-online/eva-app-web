@@ -91,9 +91,8 @@ export function SecurityPage() {
               <h2>Reporting Security or Privacy Issues</h2>
               <p>
                 To report a vulnerability, unauthorized sending, or privacy concern, email{' '}
-                <a href={`mailto:${siteConfig.privacyEmail}`}>{siteConfig.privacyEmail}</a> or{' '}
-                <a href={`mailto:${siteConfig.abuseEmail}`}>{siteConfig.abuseEmail}</a>. You can also
-                review our <Link to="/privacy">Privacy Policy</Link> and{' '}
+                <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>. You can
+                also review our <Link to="/privacy">Privacy Policy</Link> and{' '}
                 <Link to="/data-deletion">Data Deletion Guide</Link>.
               </p>
             </section>

@@ -338,12 +338,8 @@ export function PrivacyPage() {
                 {siteConfig.cityCountry}
               </li>
               <li>
-                <strong>Privacy &amp; Grievance Email:</strong>{' '}
-                <a href={`mailto:${siteConfig.privacyEmail}`}>{siteConfig.privacyEmail}</a>
-              </li>
-              <li>
-                <strong>Abuse Reports:</strong>{' '}
-                <a href={`mailto:${siteConfig.abuseEmail}`}>{siteConfig.abuseEmail}</a>
+                <strong>Support, Privacy &amp; Abuse Email:</strong>{' '}
+                <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
               </li>
             </ul>
           </section>
