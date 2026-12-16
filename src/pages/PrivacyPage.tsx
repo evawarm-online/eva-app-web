@@ -106,7 +106,7 @@ export function PrivacyPage() {
                 <strong>Workspace &amp; Message Data:</strong> Client names, sender group
                 assignments, recipient email addresses and optional names uploaded by the user,
                 authorization attestation records, HTML email templates, inbox signatures,
-                suppression list entries, and campaign schedules.
+                suppression list entries, and message schedules.
               </li>
               <li>
                 <strong>Delivery &amp; Open Tracking Metrics:</strong> Send timestamps, delivery
@@ -251,7 +251,7 @@ export function PrivacyPage() {
                 when your workspace is deleted, or when Google reports the token as revoked.
               </li>
               <li>
-                <strong>Campaign, delivery and open-tracking records</strong> are retained for 12
+                <strong>Message, delivery and open-tracking records</strong> are retained for 12
                 months and then deleted.
               </li>
               <li>
