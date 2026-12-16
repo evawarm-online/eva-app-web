@@ -79,14 +79,14 @@ export function PrivacyPage() {
               &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operated by {siteConfig.operatorName} and
               accessible at <strong>{siteConfig.siteUrl}</strong>, collects, uses, stores, and
               protects information when our organization and authorized client teams connect Gmail
-              accounts and run scheduled, consented outreach campaigns.
+              accounts and run scheduled internal staff communications.
             </p>
             <p>
               For workspace account records and Google OAuth connection credentials,{' '}
-              {siteConfig.operatorName} acts as the data controller. For uploaded recipient lists,
-              campaign content, and per-campaign open-tracking records, the workspace account holder
-              or client is the data controller and {siteConfig.appName} processes that data solely on
-              their documented instructions.
+              {siteConfig.operatorName} acts as the data controller. For uploaded staff recipient
+              lists, message content, and per-message open-tracking records, the workspace account
+              holder or client is the data controller and {siteConfig.appName} processes that data
+              solely on their documented instructions.
             </p>
           </section>
 
@@ -103,10 +103,10 @@ export function PrivacyPage() {
                 access/refresh tokens so scheduled messages can be sent on their behalf.
               </li>
               <li>
-                <strong>Workspace &amp; Campaign Data:</strong> Client names, sender group
+                <strong>Workspace &amp; Message Data:</strong> Client names, sender group
                 assignments, recipient email addresses and optional names uploaded by the user,
-                opt-in attestation records, HTML email templates, inbox signatures, suppression list
-                entries, and campaign schedules.
+                authorization attestation records, HTML email templates, inbox signatures,
+                suppression list entries, and campaign schedules.
               </li>
               <li>
                 <strong>Delivery &amp; Open Tracking Metrics:</strong> Send timestamps, delivery
@@ -121,7 +121,7 @@ export function PrivacyPage() {
             </ul>
             <p>
               <strong>Recipient data you upload.</strong> Recipient addresses and names you import
-              remain yours. We process them only to send the campaigns you schedule and to record
+              remain yours. We process them only to send the messages you schedule and to record
               delivery and open results. We do not use them for any other purpose, do not add them
               to any shared or cross-customer database, and delete them when you delete the list or
               your workspace. You are responsible for having a lawful basis to contact the people on
@@ -135,9 +135,9 @@ export function PrivacyPage() {
             <p>We use collected information strictly to operate and safeguard {siteConfig.appName}:</p>
             <ul>
               <li>Authenticate authorized workspace users and connected Gmail sender inboxes.</li>
-              <li>Send scheduled, opted-in campaign emails at configured times.</li>
+              <li>Send scheduled internal staff emails at configured times.</li>
               <li>Enforce unsubscribe opt-outs, workspace suppression lists, and bounce/spam pauses.</li>
-              <li>Display delivery status, open-rate statistics, and campaign audit logs.</li>
+              <li>Display delivery status, open-rate statistics, and message audit logs.</li>
               <li>Detect token expiration, prevent duplicate sends, and troubleshoot delivery errors.</li>
             </ul>
           </section>

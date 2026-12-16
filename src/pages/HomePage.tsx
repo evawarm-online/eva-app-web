@@ -27,21 +27,21 @@ const FEATURES = [
     icon: FolderKanban,
     title: 'Client & Sender Groups',
     description:
-      'Organize campaign workspaces cleanly by client and sender group so each campaign sends only from its authorized Gmail accounts.',
+      'Organize communication workspaces cleanly by client and department so each message sends only from its authorized Gmail accounts.',
     tone: 'indigo',
   },
   {
     icon: CalendarClock,
     title: 'Multi-Day Slot Scheduler',
     description:
-      'Schedule campaigns gradually across date ranges with start times, daily per-inbox caps, and minute-by-minute send intervals.',
+      'Schedule staff emails gradually across date ranges with start times, daily per-inbox caps, and minute-by-minute send intervals.',
     tone: '',
   },
   {
     icon: FileText,
-    title: 'HTML Content Library & Opt-In Lists',
+    title: 'HTML Content Library & Staff Lists',
     description:
-      'Manage CSV-imported opt-in contact lists with explicit consent confirmation, reusable HTML templates ({{name}}, {{email}}), and unsubscribe links.',
+      'Manage CSV-imported staff recipient lists supplied by the client organization, reusable HTML templates ({{name}}, {{email}}), and unsubscribe links.',
     tone: 'emerald',
   },
   {
@@ -69,9 +69,9 @@ const WORKFLOW_STEPS = [
   },
   {
     step: '2',
-    title: 'Confirm Opt-In Lists & Content',
+    title: 'Confirm Staff Lists & Content',
     description:
-      'Upload CSV recipient lists with opt-in attestation, include a working unsubscribe link, and prepare HTML templates.',
+      "Upload the client's staff recipient list with authorization attestation, include a working opt-out link, and prepare HTML templates.",
   },
   {
     step: '3',
@@ -120,12 +120,12 @@ export function HomePage() {
         <div className="container hero-grid">
           <div>
             <span className="pill">
-              <Sparkles size={14} /> Organization &amp; Client Access Platform
+              <Sparkles size={14} /> Internal Communications for Client Organizations
             </span>
-            <h1>Schedule Opted-In Gmail Outreach, Paced Safely</h1>
+            <h1>Scheduled Internal Staff Email, Paced Safely</h1>
             <p className="hero-subtitle">
               {siteConfig.appName} is a private workspace platform built for our organization and
-              client teams to schedule and pace opted-in outreach campaigns from their own
+              client teams to schedule and pace internal staff communications from their own
               authorized Gmail inboxes, staying safely within Gmail&apos;s daily sending limits.
             </p>
 
@@ -148,7 +148,7 @@ export function HomePage() {
                 <CheckCircle2 size={16} /> Send-only Gmail OAuth (<code>gmail.send</code>)
               </span>
               <span className="trust-item">
-                <CheckCircle2 size={16} /> Opt-in &amp; unsubscribe enforced
+                <CheckCircle2 size={16} /> Authorization &amp; opt-out enforced
               </span>
               <span className="trust-item">
                 <CheckCircle2 size={16} /> Never reads inbox messages
@@ -242,8 +242,8 @@ export function HomePage() {
             </div>
 
             <p className="calc-note">
-              <ShieldCheck size={14} /> Every outbound campaign requires opt-in attestation and an
-              unsubscribe link.
+              <ShieldCheck size={14} /> Every send requires authorization attestation from the
+              client organization.
             </p>
           </div>
         </div>
@@ -253,7 +253,7 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <div className="section-eyebrow">Platform Capabilities</div>
-            <h2>Built for Controlled, Consented Campaign Delivery</h2>
+            <h2>Built for Controlled Internal Email Delivery</h2>
             <p>
               Operated exclusively for our organization and onboarded clients—combining structured
               sender management, gradual pacing, and strict anti-abuse enforcement.
@@ -284,7 +284,8 @@ export function HomePage() {
             <h2>From Connecting Gmail to Monitored Delivery in Four Steps</h2>
             <p>
               Every message is explicitly scheduled by an authorized workspace user after confirming
-              recipient consent before {siteConfig.appName} calls the Gmail API.
+              the recipient list is the client organization&apos;s own staff, before{' '}
+              {siteConfig.appName} calls the Gmail API.
             </p>
           </div>
 

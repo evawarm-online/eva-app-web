@@ -82,9 +82,9 @@ export function TermsPage() {
           <section id="service" className="legal-section">
             <h2>2. Description of Service</h2>
             <p>
-              {siteConfig.appName} provides multi-day consented outreach scheduling and pacing,
-              HTML template management, opt-out suppression, and delivery/open-rate
-              monitoring for authorized organization and client Gmail accounts.
+              {siteConfig.appName} provides multi-day internal email scheduling and pacing, HTML
+              template management, opt-out suppression, and delivery/open-rate monitoring for
+              authorized organization and client Gmail accounts.
             </p>
           </section>
 
@@ -107,11 +107,14 @@ export function TermsPage() {
           </section>
 
           <section id="acceptable-use" className="legal-section">
-            <h2>4. Acceptable Use, Opt-In &amp; Anti-Spam Policy</h2>
+            <h2>4. Acceptable Use, Authorization &amp; Anti-Spam Policy</h2>
             <p>
-              You are solely responsible for all recipient lists, opt-in confirmations, message
-              content, and sending activity initiated through your workspace. When using{' '}
-              {siteConfig.appName}, you must not:
+              {siteConfig.appName} is intended for internal organizational email sent to the client
+              organization&apos;s own staff. You must not use it for marketing, promotional, or
+              cold external email to people outside your organization. You are solely responsible
+              for all recipient lists, authorization confirmations, message content, and sending
+              activity initiated through your workspace. When using {siteConfig.appName}, you must
+              not:
             </p>
             <ul>
               <li>
@@ -132,10 +135,10 @@ export function TermsPage() {
               </li>
             </ul>
             <p>
-              Before importing a list, you must confirm that recipients have opted in, and every
-              outbound campaign email must include a working unsubscribe mechanism where required by
-              law. {siteConfig.appName} automatically pauses campaigns that exceed bounce or spam
-              thresholds, maintains an abuse desk at{' '}
+              Before importing a list, you must confirm that recipients are authorized staff of
+              the client organization, and every scheduled message must include a working
+              unsubscribe mechanism where required by law. {siteConfig.appName} automatically pauses
+              scheduled sends that exceed bounce or spam thresholds, maintains an abuse desk at{' '}
               <a href={`mailto:${siteConfig.abuseEmail}`}>{siteConfig.abuseEmail}</a>, and may
               suspend or terminate an account immediately, without prior notice, for any breach of
               this Acceptable Use Policy.
@@ -158,7 +161,7 @@ export function TermsPage() {
               {siteConfig.operatorName} retains all rights, title, and interest in the{' '}
               {siteConfig.appName} platform, code, and branding. You and your clients retain full
               ownership of uploaded recipient lists and email templates, and grant us a limited
-              license solely to process and transmit your scheduled campaigns.
+              license solely to process and transmit your scheduled messages.
             </p>
           </section>
 
@@ -189,7 +192,7 @@ export function TermsPage() {
               To the maximum extent permitted by law, {siteConfig.operatorName} shall not be liable
               for any indirect, incidental, special, consequential, or punitive damages, including
               lost profits, email deliverability changes, or account suspensions resulting from your
-              campaign content or sending practices.
+              message content or sending practices.
             </p>
           </section>
 

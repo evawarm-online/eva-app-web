@@ -16,7 +16,7 @@ export function SecurityPage() {
           <h1>Security &amp; Data Protection</h1>
           <p className="legal-meta">
             How {siteConfig.appName} protects OAuth tokens, restricts Gmail permissions, and
-            isolates client campaign data.
+            isolates client communication data.
           </p>
         </div>
       </section>
@@ -67,9 +67,9 @@ export function SecurityPage() {
               </div>
               <h3>Opt-Out, Bounce &amp; Abuse Controls</h3>
               <p>
-                CSV uploads require explicit opt-in attestation, campaigns include unsubscribe
-                links with global workspace suppression, high bounce/spam rates trigger automatic
-                pauses, and abuse reports are monitored at{' '}
+                CSV uploads require explicit authorization attestation from the client organization,
+                messages include opt-out links with global workspace suppression, high bounce/spam
+                rates trigger automatic pauses, and abuse reports are monitored at{' '}
                 <a href={`mailto:${siteConfig.abuseEmail}`} style={{ color: 'var(--primary)', textDecoration: 'underline' }}>
                   {siteConfig.abuseEmail}
                 </a>

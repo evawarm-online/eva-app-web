@@ -99,8 +99,8 @@ export function Layout({ children }: LayoutProps) {
               </Link>
               <p className="footer-desc">
                 {siteConfig.tagline}. Private workspace platform for our organization and authorized
-                client teams to schedule and pace consented outreach from their own Gmail inboxes,
-                within daily provider limits.
+                client teams to schedule and pace internal staff communications from their own Gmail
+                inboxes, within daily provider limits.
               </p>
             </div>
 

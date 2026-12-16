@@ -71,7 +71,7 @@ export function DataDeletionPage() {
             </section>
 
             <section className="legal-section">
-              <h2>3. Delete Recipient Lists, Campaigns, or Your Entire Workspace</h2>
+              <h2>3. Delete Recipient Lists, Messages, or Your Entire Workspace</h2>
               <ul>
                 <li>
                   <strong>Recipient lists &amp; templates:</strong> Delete any list or template from
