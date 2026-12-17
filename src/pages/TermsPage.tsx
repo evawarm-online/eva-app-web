@@ -83,8 +83,8 @@ export function TermsPage() {
             <h2>2. Description of Service</h2>
             <p>
               {siteConfig.appName} provides multi-day internal email scheduling and pacing, HTML
-              template management, opt-out suppression, and delivery/open-rate monitoring for
-              authorized organization and client Gmail accounts.
+              template management and delivery/open-rate monitoring for authorized organization and
+              client Gmail accounts.
             </p>
           </section>
 
@@ -136,9 +136,8 @@ export function TermsPage() {
             </ul>
             <p>
               Before importing a list, you must confirm that recipients are authorized staff of
-              the client organization, and every scheduled message must include a working
-              unsubscribe mechanism where required by law. {siteConfig.appName} automatically pauses
-              scheduled sends that exceed bounce or spam thresholds, maintains an abuse desk at{' '}
+              the client organization, recording the client organization&apos;s name and the person
+              who authorized the send. {siteConfig.appName} maintains an abuse desk at{' '}
               <a href={`mailto:${siteConfig.abuseEmail}`}>{siteConfig.abuseEmail}</a>, and may
               suspend or terminate an account immediately, without prior notice, for any breach of
               this Acceptable Use Policy.

@@ -55,9 +55,8 @@ export function SecurityPage() {
               </div>
               <h3>Client &amp; Workspace Isolation</h3>
               <p>
-                Each client, sender group, recipient list, and suppression list is scoped inside its
-                assigned workspace. Uploaded recipient lists are never pooled or shared across
-                clients.
+                Each client, sender group, and recipient list is scoped inside its assigned
+                workspace. Uploaded recipient lists are never pooled or shared across clients.
               </p>
             </article>
 
@@ -65,11 +64,10 @@ export function SecurityPage() {
               <div className="icon-box emerald">
                 <ShieldCheck size={20} />
               </div>
-              <h3>Opt-Out, Bounce &amp; Abuse Controls</h3>
+              <h3>Authorization &amp; Abuse Controls</h3>
               <p>
-                CSV uploads require explicit authorization attestation from the client organization,
-                messages include opt-out links with global workspace suppression, high bounce/spam
-                rates trigger automatic pauses, and abuse reports are monitored at{' '}
+                CSV uploads require explicit authorization attestation from the client organization
+                confirming the recipients are its own staff, and abuse reports are monitored at{' '}
                 <a href={`mailto:${siteConfig.abuseEmail}`} style={{ color: 'var(--primary)', textDecoration: 'underline' }}>
                   {siteConfig.abuseEmail}
                 </a>

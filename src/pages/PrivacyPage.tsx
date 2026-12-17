@@ -105,13 +105,13 @@ export function PrivacyPage() {
               <li>
                 <strong>Workspace &amp; Message Data:</strong> Client names, sender group
                 assignments, recipient email addresses and optional names uploaded by the user,
-                authorization attestation records, HTML email templates, inbox signatures,
-                suppression list entries, and message schedules.
+                authorization attestation records, HTML email templates, inbox signatures, and
+                message schedules.
               </li>
               <li>
                 <strong>Delivery &amp; Open Tracking Metrics:</strong> Send timestamps, delivery
                 status (<code>Scheduled</code>, <code>Sent</code>, <code>Failed</code>, or{' '}
-                <code>Cancelled</code>), bounce/error notes, and open counts recorded via an
+                <code>Cancelled</code>), delivery error notes, and open counts recorded via an
                 embedded 1&times;1 tracking pixel when open tracking is enabled.
               </li>
               <li>
@@ -136,7 +136,6 @@ export function PrivacyPage() {
             <ul>
               <li>Authenticate authorized workspace users and connected Gmail sender inboxes.</li>
               <li>Send scheduled internal staff emails at configured times.</li>
-              <li>Enforce unsubscribe opt-outs, workspace suppression lists, and bounce/spam pauses.</li>
               <li>Display delivery status, open-rate statistics, and message audit logs.</li>
               <li>Detect token expiration, prevent duplicate sends, and troubleshoot delivery errors.</li>
             </ul>

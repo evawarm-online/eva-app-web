@@ -41,14 +41,14 @@ const FEATURES = [
     icon: FileText,
     title: 'HTML Content Library & Staff Lists',
     description:
-      'Manage CSV-imported staff recipient lists supplied by the client organization, reusable HTML templates ({{name}}, {{email}}), and unsubscribe links.',
+      'Manage CSV-imported staff recipient lists supplied by the client organization and reusable HTML templates ({{name}}, {{email}}).',
     tone: 'emerald',
   },
   {
     icon: Clock,
-    title: 'Automated Queue & Abuse Safeguards',
+    title: 'Automated Queue & Dispatch Controls',
     description:
-      'A 1-minute scheduler dispatches due emails automatically with pause, resume, cancel, retry controls, and automatic pause on high bounce or spam rates.',
+      'A 1-minute scheduler dispatches due emails automatically with pause, resume, cancel, and retry controls.',
     tone: 'indigo',
   },
   {
@@ -71,7 +71,7 @@ const WORKFLOW_STEPS = [
     step: '2',
     title: 'Confirm Staff Lists & Content',
     description:
-      "Upload the client's staff recipient list with authorization attestation, include a working opt-out link, and prepare HTML templates.",
+      "Upload the client's staff recipient list and confirm the authorization attestation naming the client and the person who authorized it, then prepare HTML templates.",
   },
   {
     step: '3',
@@ -83,7 +83,7 @@ const WORKFLOW_STEPS = [
     step: '4',
     title: 'Monitor Delivery & Safeguards',
     description:
-      'Track sends, opens, and queue health in real time while bounce/spam thresholds and abuse reporting protect sender reputation.',
+      'Track sends, opens, and queue health in real time from a single dashboard.',
   },
 ] as const;
 
@@ -148,7 +148,7 @@ export function HomePage() {
                 <CheckCircle2 size={16} /> Send-only Gmail OAuth (<code>gmail.send</code>)
               </span>
               <span className="trust-item">
-                <CheckCircle2 size={16} /> Authorization &amp; opt-out enforced
+                <CheckCircle2 size={16} /> Authorization attestation required
               </span>
               <span className="trust-item">
                 <CheckCircle2 size={16} /> Never reads inbox messages

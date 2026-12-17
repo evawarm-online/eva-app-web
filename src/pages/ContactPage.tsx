@@ -44,10 +44,10 @@ export function ContactPage() {
               <div className="icon-box indigo">
                 <ShieldAlert size={20} />
               </div>
-              <h3>Abuse &amp; Opt-Out Reporting</h3>
+              <h3>Abuse &amp; Policy Reporting</h3>
               <p style={{ marginBottom: '12px' }}>
-                To report unsolicited messages, spam, phishing, or opt-out issues originating from a
-                connected workspace:
+                To report unsolicited messages, spam, phishing, or unauthorized sending originating
+                from a connected workspace:
               </p>
               <p>
                 <strong>Abuse Desk:</strong>{' '}
